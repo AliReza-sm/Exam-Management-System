@@ -19,10 +19,6 @@ public class Student extends User {
     @Column(name = "student_code", unique = true)
     private String studentCode;
 
-//    @Column(nullable = false)
-//    @NotBlank(message = "can not be blank")
-//    private String major;
-
     @OneToMany(mappedBy = "student", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ExamSession> examSessions = new ArrayList<>();
 

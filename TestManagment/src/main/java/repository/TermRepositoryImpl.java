@@ -8,7 +8,6 @@ import jakarta.persistence.EntityManager;
 import java.util.Optional;
 
 public class TermRepositoryImpl extends CrudRepositoryImpl<Term, Long> implements TermRepository {
-    private final EntityManager entityManager;
 
     public TermRepositoryImpl(EntityManager entityManager) {
         super(Term.class);

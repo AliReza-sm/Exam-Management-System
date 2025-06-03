@@ -2,7 +2,6 @@ package Controller;
 
 import dto.CourseDto.CourseResponseDto;
 import dto.DtoForTakingAndGradingExam.*;
-import dto.ExamDto.ExamResponseDto;
 import dto.ExamDto.ExamShortResponseDto;
 import dto.UserDto.UserResponseDto;
 import entity.QuestionType;
@@ -41,7 +40,7 @@ public class StudentController {
             System.out.print("Enter choice: ");
             int choice = -1;
             try {
-                choice = Integer.parseInt(scanner.nextLine());
+                choice = Integer.parseInt(scanner.next());
             } catch (NumberFormatException e) {
                 System.out.println("Invalid choice");
                 continue;
@@ -88,7 +87,7 @@ public class StudentController {
         }
 
         System.out.print("Select a course number to view exams or 0 to go back: ");
-        int courseChoice = Integer.parseInt(scanner.nextLine());
+        int courseChoice = Integer.parseInt(scanner.next());
         if (courseChoice == 0) {
             return;
         }
@@ -120,7 +119,7 @@ public class StudentController {
         System.out.print("Select an exam number to start/resume exam "
                          + ", or 100 to view result for past exam in this course "
                          + ", or 0 to go back to courses: ");
-        int examChoice = Integer.parseInt(scanner.nextLine());
+        int examChoice = Integer.parseInt(scanner.next());
 
         if (examChoice == 0) {
             return;
@@ -152,28 +151,10 @@ public class StudentController {
 
             List<StudentAnswerDto> answers = new ArrayList<>();
 
-            AtomicBoolean timedOut = new AtomicBoolean(false);
-            Thread timerThread = new Thread(() -> {
-                while (LocalDateTime.now().isBefore(examStartingInfoForStudentDto.examEndTime())
-                       && !Thread.currentThread().isInterrupted()) {
-                    try {
-                        Thread.sleep(1000);
-                        long remainingSeconds = Duration.between(LocalDateTime.now()
-                                , examStartingInfoForStudentDto.examEndTime()).getSeconds();
-                        if (remainingSeconds %60 == 0){
-                            System.out.println("time remaining: " + Duration.ofSeconds(remainingSeconds).toString());
-                        }
-                    }catch (InterruptedException e) {
-                        Thread.currentThread().interrupt();
-                        break;
-                    }
-                }
-                if (!Thread.currentThread().isInterrupted()) {
-                    System.out.println("timed out. exam time has been ended");
-                }
-            });
+            Thread timerThread = getTimerThread(examStartingInfoForStudentDto);
             timerThread.start();
 
+            AtomicBoolean timedOut = new AtomicBoolean(false);
             for (int i = 0; i < examStartingInfoForStudentDto.examQuestions().size(); i++) {
                 if (timedOut.get()) {break;}
                 ExamQuestionForStudentDto examQuestionForStudentDto = examStartingInfoForStudentDto.examQuestions().get(i);
@@ -190,7 +171,7 @@ public class StudentController {
                     }
                 }
                 System.out.println("your answer: ");
-                answerText = scanner.nextLine();
+                answerText = scanner.next();
 
                 StudentAnswerDto studentAnswer = new StudentAnswerDto(examQuestionForStudentDto.examQuestionId(), answerText);
                 studentService.submitAnswerDuringExam(studentUser.id(),
@@ -224,6 +205,29 @@ public class StudentController {
         }
     }
 
+    private static Thread getTimerThread(ExamStartingInfoForStudentDto examStartingInfoForStudentDto) {
+        Thread timerThread = new Thread(() -> {
+            while (LocalDateTime.now().isBefore(examStartingInfoForStudentDto.examEndTime())
+                   && !Thread.currentThread().isInterrupted()) {
+                try {
+                    Thread.sleep(1000);
+                    long remainingSeconds = Duration.between(LocalDateTime.now()
+                            , examStartingInfoForStudentDto.examEndTime()).getSeconds();
+                    if (remainingSeconds %60 == 0){
+                        System.out.println("time remaining: " + Duration.ofSeconds(remainingSeconds).toString());
+                    }
+                }catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
+            }
+            if (!Thread.currentThread().isInterrupted()) {
+                System.out.println("timed out. exam time has been ended");
+            }
+        });
+        return timerThread;
+    }
+
     private void viewMyExamResultForCourse(Long courseId) {
         System.out.println("\nView Exam Result for this course");
         List<ExamShortResponseDto> exams = studentService.getMyEligibleExamsForCourse(studentUser.id(), courseId);
@@ -233,7 +237,7 @@ public class StudentController {
         }
         exams.forEach(exam -> System.out.println(exam.toString()));
         System.out.println("enter exam id to view result");
-        Long examIdToViewResult = Long.parseLong(scanner.nextLine());
+        Long examIdToViewResult = Long.parseLong(scanner.next());
 
         try {
             ExamSessionResultDto resultDto = studentService.viewMyExamResult(studentUser.id(), examIdToViewResult);

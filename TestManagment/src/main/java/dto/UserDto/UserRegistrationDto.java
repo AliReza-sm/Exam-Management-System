@@ -25,10 +25,10 @@ public record UserRegistrationDto(
         @NotNull(message = "role can not be null")
         Role role,
         @NotBlank(message = "username can not be blank")
-        @Pattern(regexp = "\\d{6}", message = "username must be 6 digits")
+        @Pattern(regexp = "^[A-Za-z0-9]{5,10}$", message = "password must be 5 to 10 character or number")
         String username,
         @NotBlank(message = "password can not be blank")
-        @Pattern(regexp = "\\d{6}", message = "password must be 6 digits")
+        @Pattern(regexp = "^[A-Za-z0-9]{5,10}$", message = "password must be 5 to 10 character or number")
         String password
 ) {
 }

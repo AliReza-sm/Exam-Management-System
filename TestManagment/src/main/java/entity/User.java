@@ -13,7 +13,7 @@ import lombok.Setter;
 @Inheritance(strategy = InheritanceType.JOINED)
 @Table(name = "users")
 
-public abstract class User extends BaseEntity<Long> {
+public class User extends BaseEntity<Long> {
 
     @Column(name = "first_name", nullable = false)
     @NotBlank(message = "first name can not be blank")
@@ -41,12 +41,12 @@ public abstract class User extends BaseEntity<Long> {
 
     @Column(nullable = false, unique = true)
     @NotBlank(message = "username can not be blank")
-    @Pattern(regexp = "\\d{6}", message = "username must be 6 digits")
+    @Pattern(regexp = "^[A-Za-z0-9]{5,10}$", message = "username must be 5 to 10 character or number")
     private String username;
 
     @Column(nullable = false)
     @NotBlank(message = "password can not be blank")
-    @Pattern(regexp = "\\d{6}", message = "password must be 6 digits")
+    @Pattern(regexp = "^[A-Za-z0-9]{5,10}$", message = "password must be 5 to 10 character or number")
     private String password;
 
 }

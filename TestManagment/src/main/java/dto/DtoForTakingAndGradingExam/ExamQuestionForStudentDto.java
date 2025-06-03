@@ -7,8 +7,6 @@ import lombok.Setter;
 
 import java.util.List;
 @Builder
-@Setter
-@Getter
 public record ExamQuestionForStudentDto(
         Long examQuestionId,
         String title,

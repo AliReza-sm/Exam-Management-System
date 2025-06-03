@@ -4,6 +4,7 @@ import dto.TermDto.TermDto;
 import dto.TermDto.TermUpdateDto;
 import entity.Term;
 import exception.InvalidInputException;
+import exception.NotAllowedException;
 import exception.ResourceNotFoundException;
 import repository.TermRepository;
 import util.MyValidator;
@@ -23,21 +24,22 @@ public class TermServiceImpl implements TermService {
         try {
             termRepository.startTransaction();
             MyValidator.validate(termDto);
-            termRepository.findByName(termDto.name())
-                    .ifPresent(term -> {
-                        throw new InvalidInputException("term with this name already exists");
-                    });
-            Term term = new Term();
-            term.setName(termDto.name());
-            term.setStartDate(termDto.startDate());
-            term.setEndDate(termDto.endDate());
-            Term savedTerm = termRepository.save(term);
-            termRepository.commitTransaction();
-            return mapToTermDto(savedTerm);
+            try {
+                termRepository.findByName(termDto.name());
+            }catch (Exception e) {
+                Term term = new Term();
+                term.setName(termDto.name());
+                term.setStartDate(termDto.startDate());
+                term.setEndDate(termDto.endDate());
+                Term savedTerm = termRepository.save(term);
+                termRepository.commitTransaction();
+                return mapToTermDto(savedTerm);
+            }
         }catch (Exception e) {
             termRepository.rollbackTransaction();
             throw new InvalidInputException(e.getMessage());
         }
+        throw new NotAllowedException("Term with this name already exists");
     }
 
     private TermDto mapToTermDto(Term term) {

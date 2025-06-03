@@ -46,7 +46,7 @@ public class AdminController {
             System.out.print("Enter choice: ");
             int choice = -1;
             try {
-                choice = Integer.parseInt(scanner.nextLine());
+                choice = Integer.parseInt(scanner.next());
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input it should be number");
             }
@@ -77,13 +77,13 @@ public class AdminController {
 
     private void updateAdminUserAndPass() {
         System.out.println("Enter admin username");
-        String adminUsername = scanner.nextLine();
+        String adminUsername = scanner.next();
         System.out.println("Enter admin password");
-        String adminPassword = scanner.nextLine();
+        String adminPassword = scanner.next();
         System.out.println("Enter new username");
-        String newUsername = scanner.nextLine();
+        String newUsername = scanner.next();
         System.out.println("Enter new password");
-        String newPassword = scanner.nextLine();
+        String newPassword = scanner.next();
         adminService.updateAdminOwnCredentials(adminUsername, adminPassword, newUsername, newPassword);
     }
 
@@ -104,7 +104,7 @@ public class AdminController {
             System.out.print("Enter choice: ");
             int choice = -1;
             try {
-                choice = Integer.parseInt(scanner.nextLine());
+                choice = Integer.parseInt(scanner.next());
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input it should be number");
             }
@@ -149,17 +149,17 @@ public class AdminController {
 
     private void createNewCourse() {
         System.out.print("Enter course name: ");
-        String courseName = scanner.nextLine();
+        String courseName = scanner.next();
         System.out.print("Enter exam date (YYYY-MM-DD): ");
-        LocalDate examDate = LocalDate.parse(scanner.nextLine());
+        LocalDate examDate = LocalDate.parse(scanner.next());
         System.out.print("Enter Teacher ID for this course: ");
-        Long teacherId = Long.parseLong(scanner.nextLine());
+        Long teacherId = Long.parseLong(scanner.next());
         System.out.print("Enter Term ID for this course: ");
-        Long termId = Long.parseLong(scanner.nextLine());
+        Long termId = Long.parseLong(scanner.next());
         CourseCreationDto courseCreationDto = CourseCreationDto.builder()
                 .courseName(courseName).teacherId(teacherId)
                 .examDate(examDate).termId(termId).build();
-        CourseResponseDto createdCourse = adminService.createNewCourse(courseCreationDto);
+        adminService.createNewCourse(courseCreationDto);
         System.out.println("course created successfully");
     }
 
@@ -176,49 +176,49 @@ public class AdminController {
 
     private void viewCourseDetail() {
         System.out.print("Enter Course ID to view: ");
-        long courseId = Long.parseLong(scanner.nextLine());
+        long courseId = Long.parseLong(scanner.next());
         CourseResponseDto course = courseService.getCourseById(courseId);
         System.out.println(course.toString());
     }
 
     private void assignTeacherToCourse() {
         System.out.print("Enter Course ID: ");
-        Long courseId = Long.parseLong(scanner.nextLine());
+        Long courseId = Long.parseLong(scanner.next());
         System.out.print("Enter Teacher ID to assign: ");
-        Long teacherId = Long.parseLong(scanner.nextLine());
-        CourseResponseDto course = adminService.assignNewTeacherToCourse(courseId, teacherId);
+        Long teacherId = Long.parseLong(scanner.next());
+        adminService.assignNewTeacherToCourse(courseId, teacherId);
         System.out.println("teacher assigned successfully ro course");
     }
 
     private void enrollStudentInCourse() {
         System.out.print("Enter Course ID: ");
-        Long courseId = Long.parseLong(scanner.nextLine());
+        Long courseId = Long.parseLong(scanner.next());
         System.out.print("Enter Student ID to enroll: ");
-        Long studentId = Long.parseLong(scanner.nextLine());
+        Long studentId = Long.parseLong(scanner.next());
         adminService.assignStudentToCourse(courseId, studentId);
         System.out.println("student enrolled successfully");
     }
 
     private void unEnrollStudentInCourse() {
         System.out.print("Enter Course ID: ");
-        Long courseId = Long.parseLong(scanner.nextLine());
+        Long courseId = Long.parseLong(scanner.next());
         System.out.print("Enter Student ID to unEnroll: ");
-        Long studentId = Long.parseLong(scanner.nextLine());
+        Long studentId = Long.parseLong(scanner.next());
         adminService.removeStudentFromCourse(courseId, studentId);
         System.out.println("student unEnrolled successfully");
     }
 
     private void updateExistingCourse() {
         System.out.println("Enter Course ID to update: ");
-        Long courseId = Long.parseLong(scanner.nextLine());
+        Long courseId = Long.parseLong(scanner.next());
         System.out.print("Enter course name: ");
-        String courseName = scanner.nextLine();
+        String courseName = scanner.next();
         System.out.print("Enter exam date (YYYY-MM-DD): ");
-        LocalDate examDate = LocalDate.parse(scanner.nextLine());
+        LocalDate examDate = LocalDate.parse(scanner.next());
         System.out.print("Enter Teacher ID for this course: ");
-        Long teacherId = Long.parseLong(scanner.nextLine());
+        Long teacherId = Long.parseLong(scanner.next());
         System.out.print("Enter Term ID for this course: ");
-        Long termId = Long.parseLong(scanner.nextLine());
+        Long termId = Long.parseLong(scanner.next());
         CourseUpdateDto courseUpdateDto = CourseUpdateDto.builder()
                 .courseName(courseName).teacherId(teacherId)
                 .examDate(examDate).termId(termId).build();
@@ -228,14 +228,14 @@ public class AdminController {
 
     private void deleteCourse() {
         System.out.print("Enter Course ID to delete: ");
-        Long courseId = Long.parseLong(scanner.nextLine());
+        Long courseId = Long.parseLong(scanner.next());
         adminService.deleteExistingCourse(courseId);
         System.out.println("course deleted successfully");
     }
 
     private void viewEnrolledStudentsInCourse() {
         System.out.print("Enter Course ID to view enrolled students: ");
-        long courseId = Long.parseLong(scanner.nextLine());
+        long courseId = Long.parseLong(scanner.next());
         List<UserResponseDto> enrolledStudents = courseService.getEnrolledStudents(courseId);
         if (!enrolledStudents.isEmpty()){
             enrolledStudents.forEach(student -> {
@@ -257,7 +257,7 @@ public class AdminController {
             System.out.print("Enter choice: ");
             int choice = -1;
             try {
-                choice = Integer.parseInt(scanner.nextLine());
+                choice = Integer.parseInt(scanner.next());
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input. Please enter a number.");
             }
@@ -286,7 +286,7 @@ public class AdminController {
 
     private void deleteTerm() {
         System.out.print("Enter Term Id to delete: ");
-        Long termId = Long.parseLong(scanner.nextLine());
+        Long termId = Long.parseLong(scanner.next());
         adminService.deleteExistingTerm(termId);
     }
 
@@ -302,16 +302,16 @@ public class AdminController {
 
     private void createNewTerm() {
         System.out.print("Enter term name: ");
-        String name = scanner.nextLine();
+        String name = scanner.next();
         System.out.print("Enter start date (YYYY-MM-DD): ");
-        LocalDate startDate = LocalDate.parse(scanner.nextLine());
+        LocalDate startDate = LocalDate.parse(scanner.next());
         System.out.print("Enter end date (YYYY-MM-DD): ");
-        LocalDate endDate = LocalDate.parse(scanner.nextLine());
+        LocalDate endDate = LocalDate.parse(scanner.next());
         TermDto termDto = TermDto.builder()
                 .name(name)
                 .startDate(startDate)
                 .endDate(endDate).build();
-        TermDto createdTerm = adminService.createNewTerm(termDto);
+        adminService.createNewTerm(termDto);
         System.out.println("term created successfully");
     }
 
@@ -328,7 +328,7 @@ public class AdminController {
             System.out.print("Enter choice: ");
             int choice = -1;
             try {
-                choice = Integer.parseInt(scanner.nextLine());
+                choice = Integer.parseInt(scanner.next());
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input it should be number");
             }
@@ -364,18 +364,17 @@ public class AdminController {
 
     private void updateUserByAdmin() {
         System.out.print("Enter User Id to update: ");
-        Long userIdToUpdate = Long.parseLong(scanner.nextLine());
-        UserResponseDto currentUser = adminService.getUserDetails(userIdToUpdate);
+        Long userIdToUpdate = Long.parseLong(scanner.next());
         System.out.print("New First Name or press enter to skip");
-        String firstName = scanner.nextLine();
+        String firstName = scanner.next();
         System.out.print("New last Name or press enter to skip");
-        String lastName = scanner.nextLine();
+        String lastName = scanner.next();
         System.out.print("New Email address or press enter to skip");
-        String email = scanner.nextLine();
+        String email = scanner.next();
 
         Role newRole = null;
         System.out.print("New Role (STUDENT, TEACHER or press enter to skip): ");
-        String newRoleName = scanner.nextLine().toUpperCase();
+        String newRoleName = scanner.next().toUpperCase();
         if (!newRoleName.isEmpty()) {
             try {
                 newRole = Role.valueOf(newRoleName);
@@ -386,7 +385,7 @@ public class AdminController {
 
         UserStatus newStatus = null;
         System.out.print("New Status (PENDING_APPROVAL, CONFIRMED, REJECTED or press enter to skip");
-        String newStatusName = scanner.nextLine().toUpperCase();
+        String newStatusName = scanner.next().toUpperCase();
         if (!newStatusName.isEmpty()) {
             try {
                 newStatus = UserStatus.valueOf(newRoleName);
@@ -403,13 +402,13 @@ public class AdminController {
                 .status(newStatus)
                 .build();
 
-        UserResponseDto updatedUser = adminService.updateUserByAdmin(userIdToUpdate, updateDto);
+        adminService.updateUserByAdmin(userIdToUpdate, updateDto);
         System.out.println("user updated successfully");
     }
 
     private void confirmUserRegistration() {
         System.out.print("Enter User ID to confirm registration: ");
-        Long userId = Long.parseLong(scanner.nextLine());
+        Long userId = Long.parseLong(scanner.next());
         UserResponseDto confirmedUser = adminService.confirmUserRegistration(userId);
         System.out.println("user confirmed : " + confirmedUser);
     }
@@ -428,7 +427,7 @@ public class AdminController {
 
     private void viewUserDetails() {
         System.out.print("Enter User ID to view details: ");
-        Long userId = Long.parseLong(scanner.nextLine());
+        Long userId = Long.parseLong(scanner.next());
         UserResponseDto user = adminService.getUserDetails(userId);
         System.out.println(user.toString());
     }
@@ -436,17 +435,17 @@ public class AdminController {
     private void listAllUsers() {
         System.out.println("\nlist all users");
         System.out.print("Enter first name to search (or press Enter to skip): ");
-        String firstName = scanner.nextLine();
+        String firstName = scanner.next();
         System.out.print("Enter last name to search (or press Enter to skip): ");
-        String lastName = scanner.nextLine();
+        String lastName = scanner.next();
         System.out.println("Enter user status to search (PENDING_APPROVAL, CONFIRMED, REJECTED or press Enter to skip): ");
-        String status = scanner.nextLine().toUpperCase();
+        String status = scanner.next().toUpperCase();
         System.out.println("Enter email to search (or press Enter to skip): ");
-        String email = scanner.nextLine();
+        String email = scanner.next();
         System.out.println("Enter username to search (or press Enter to skip): ");
-        String username = scanner.nextLine();
+        String username = scanner.next();
         System.out.print("Enter role to search (STUDENT, TEACHER, ADMIN, or press Enter to skip): ");
-        String roleStr = scanner.nextLine().toUpperCase();
+        String roleStr = scanner.next().toUpperCase();
         Role role = null;
         if (!roleStr.isEmpty()) {
             try {

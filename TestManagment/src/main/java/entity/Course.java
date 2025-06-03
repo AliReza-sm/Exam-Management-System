@@ -39,7 +39,7 @@ public class Course extends BaseEntity<Long> {
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Exam> exams = new ArrayList<>();
 
-    @OneToMany(mappedBy = "courseForBank", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH})
+    @OneToMany(mappedBy = "courseForBank", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Question> questionBank = new ArrayList<>();
 
     public void addStudent(Student student) {

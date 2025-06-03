@@ -56,19 +56,19 @@ public class UserRepositoryImpl extends CrudRepositoryImpl<User, Long> implement
         if (userSearchCriteria.getRole() != null) {
             predicates.add(cb.equal(userRoot.get("role"), userSearchCriteria.getRole()));
         }
-        if (!userSearchCriteria.getFirstName().isEmpty()) {
+        if (userSearchCriteria.getFirstName() != null) {
             predicates.add(cb.like(cb.lower(userRoot.get("firstName")), "%" + userSearchCriteria.getFirstName().toLowerCase() + "%"));
         }
-        if (!userSearchCriteria.getLastName().isEmpty()) {
+        if (userSearchCriteria.getLastName() !=null) {
             predicates.add(cb.like(cb.lower(userRoot.get("lastName")), "%" + userSearchCriteria.getLastName().toLowerCase() + "%"));
         }
         if (userSearchCriteria.getUserStatus() != null) {
-            predicates.add(cb.equal(userRoot.get("userStatus"), userSearchCriteria.getUserStatus()));
+            predicates.add(cb.equal(userRoot.get("status"), userSearchCriteria.getUserStatus()));
         }
-        if (!userSearchCriteria.getEmail().isEmpty()) {
+        if (userSearchCriteria.getEmail() != null) {
             predicates.add(cb.equal(userRoot.get("email"), userSearchCriteria.getEmail()));
         }
-        if (!userSearchCriteria.getUsername().isEmpty()) {
+        if (userSearchCriteria.getUsername() != null) {
             predicates.add(cb.equal(userRoot.get("username"), userSearchCriteria.getUsername()));
         }
 

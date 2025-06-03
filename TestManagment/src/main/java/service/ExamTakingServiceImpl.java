@@ -169,6 +169,7 @@ public class ExamTakingServiceImpl implements ExamTakingService {
             examSession.setSubmissionTime(LocalDateTime.now());
             examSession.setStatus(ExamSessionStatus.SUBMITTED);
             gradingService.autoGradeExamSession(examSession.getId());
+            examSessionRepository.commitTransaction();
             return gradingService.calculateFinalScore(examSession.getId());
         } catch (Exception e) {
             examSessionRepository.rollbackTransaction();
@@ -178,31 +179,25 @@ public class ExamTakingServiceImpl implements ExamTakingService {
 
     @Override
     public ExamStartingInfoForStudentDto resumeExam(Long studentId, Long examId) {
-        try {
-            studentRepository.startTransaction();
-            Student student = studentRepository.findById(studentId)
-                    .orElseThrow(() -> new ResourceNotFoundException("Student not found"));
-            Exam exam = examRepository.findById(examId)
-                    .orElseThrow(() -> new ResourceNotFoundException("Exam not found"));
-            ExamSession examSession = examSessionRepository.findByStudentAndExam(student, exam)
-                    .orElseThrow(() -> new ResourceNotFoundException("Exam not found"));
-            if (examSession.getStatus() != ExamSessionStatus.IN_PROGRESS) {
-                throw new NotAllowedException("exam session is not in progress");
-            }
-            if (LocalDateTime.now().isAfter(exam.getEndTime())) {
-                List<StudentAnswerDto> studentAnswers = examSession.getAnswers()
-                        .stream().map(answer -> new StudentAnswerDto(answer.getExamQuestion().getId(), answer.getResponseText()))
-                        .toList();
-                submitExam(studentId,
-                        new ExamAnswersDto(examSession.getId(), studentAnswers));
-                throw new NotAllowedException("Exam time has ended");
-            }
-            studentRepository.rollbackTransaction();
-            return mapToExamStartingInfoForStudentDto(examSession);
-        }catch (Exception e) {
-            studentRepository.rollbackTransaction();
-            throw new NotAllowedException(e.getMessage());
+        Student student = studentRepository.findById(studentId)
+                .orElseThrow(() -> new ResourceNotFoundException("Student not found"));
+        Exam exam = examRepository.findById(examId)
+                .orElseThrow(() -> new ResourceNotFoundException("Exam not found"));
+        ExamSession examSession = examSessionRepository.findByStudentAndExam(student, exam)
+                .orElseThrow(() -> new ResourceNotFoundException("Exam not found"));
+        if (examSession.getStatus() != ExamSessionStatus.IN_PROGRESS) {
+            throw new NotAllowedException("exam session is not in progress");
         }
+        if (LocalDateTime.now().isAfter(exam.getEndTime())) {
+            List<StudentAnswerDto> studentAnswers = examSession.getAnswers()
+                    .stream().map(answer -> new StudentAnswerDto(answer.getExamQuestion().getId(), answer.getResponseText()))
+                    .toList();
+            submitExam(studentId,
+                    new ExamAnswersDto(examSession.getId(), studentAnswers));
+            throw new NotAllowedException("Exam time has ended");
+        }
+        return mapToExamStartingInfoForStudentDto(examSession);
     }
+
 }
 

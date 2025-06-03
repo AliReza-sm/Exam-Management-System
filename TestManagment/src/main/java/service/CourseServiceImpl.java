@@ -128,7 +128,7 @@ public class CourseServiceImpl implements CourseService {
             Course course = courseRepository.findById(courseId)
                     .orElseThrow(() -> new ResourceNotFoundException("Course not found"));
             courseRepository.delete(course);
-            teacherRepository.commitTransaction();
+            courseRepository.commitTransaction();
         }catch (Exception e) {
             courseRepository.rollbackTransaction();
             throw new InvalidInputException(e.getMessage());

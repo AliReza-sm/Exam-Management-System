@@ -12,4 +12,14 @@ public record StudentAttemptExamDto(
         Double point,
         LocalDateTime submittingTime
 ) {
+    @Override
+    public String toString() {
+        return "StudentAttemptExamDto{" +
+               "examSessionId=" + examSessionId +
+               ", studentId=" + studentId +
+               ", examSessionStatus=" + examSessionStatus +
+               ", point=" + point +
+               ", submittingTime=" + submittingTime +
+               '}';
+    }
 }

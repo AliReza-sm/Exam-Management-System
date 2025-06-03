@@ -1,7 +1,6 @@
 package repository;
 
 import entity.BaseEntity;
-import org.hibernate.sql.ast.tree.cte.SearchClauseSpecification;
 
 import java.io.Serializable;
 import java.util.List;
@@ -16,10 +15,8 @@ public interface CrudRepository<T extends BaseEntity<Long>, ID extends Serializa
     void delete(T entity);
     void deleteById(ID id);
     T update (T entity);
-    long count();
-
-    public void startTransaction();
-    public void commitTransaction();
+    void startTransaction();
+    void commitTransaction();
 
     void rollbackTransaction();
 }

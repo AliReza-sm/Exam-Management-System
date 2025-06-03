@@ -9,4 +9,12 @@ public record TeacherRecordOfAllAttemptsForExamDto(
         String examTitle,
         List<StudentAttemptExamDto> studentAttempts
 ) {
+    @Override
+    public String toString() {
+        return "TeacherRecordOfAllAttemptsForExamDto{" +
+               "examId=" + examId +
+               ", examTitle='" + examTitle + '\'' +
+               ", studentAttempts=" + studentAttempts +
+               '}';
+    }
 }

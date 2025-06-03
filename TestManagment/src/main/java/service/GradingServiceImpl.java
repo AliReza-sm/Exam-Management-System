@@ -64,6 +64,7 @@ public class GradingServiceImpl implements GradingService {
             calculateFinalScoreInternal(examSession);
             examSessionRepository.update(examSession);
             examSessionRepository.commitTransaction();
+            examSessionRepository.commitTransaction();
         }catch (Exception e) {
             examSessionRepository.rollbackTransaction();
             throw new NotAllowedException(e.getMessage());

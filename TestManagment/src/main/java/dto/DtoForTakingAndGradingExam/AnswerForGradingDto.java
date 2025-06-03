@@ -9,4 +9,13 @@ public record AnswerForGradingDto(
         String questionText,
         String studentAnswer
 ) {
+    @Override
+    public String toString() {
+        return "AnswerForGradingDto{" +
+               "answerId=" + answerId +
+               ", examQuestionId=" + examQuestionId +
+               ", questionText='" + questionText + '\'' +
+               ", studentAnswer='" + studentAnswer + '\'' +
+               '}';
+    }
 }

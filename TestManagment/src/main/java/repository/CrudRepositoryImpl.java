@@ -59,13 +59,6 @@ public abstract class CrudRepositoryImpl <T extends BaseEntity<Long>, ID extends
     }
 
     @Override
-    public long count() {
-        return entityManager.
-                createQuery("SELECT COUNT(e) FROM " + entityClass.getName() + " e", Long.class)
-                .getSingleResult();
-    }
-
-    @Override
     public void startTransaction() {
         if (!entityManager.getTransaction().isActive()) {
             entityManager.getTransaction().begin();

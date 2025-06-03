@@ -42,7 +42,7 @@ public class QuestionServiceImpl implements QuestionService {
                     .orElseThrow(() -> new ResourceNotFoundException("Teacher not found"));
             Question question;
             if (questionCreationDto.type() == QuestionType.MULTIPLE_CHOICE) {
-                if (questionCreationDto.options() != null || questionCreationDto.options().size() < 2) {
+                if (questionCreationDto.options() == null || questionCreationDto.options().size() < 2) {
                     throw new InvalidInputException("multiple choice questions required at least 2 options");
                 }
                 if (questionCreationDto.options().stream()
@@ -82,7 +82,7 @@ public class QuestionServiceImpl implements QuestionService {
             return mapToQuestionResponseDto(savedQuestion);
         } catch (Exception e) {
             questionRepository.rollbackTransaction();
-            throw new InvalidInputException("Course not found");
+            throw new InvalidInputException(e.getMessage());
         }
     }
 

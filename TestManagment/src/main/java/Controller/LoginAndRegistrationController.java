@@ -22,9 +22,9 @@ public class LoginAndRegistrationController {
 
     public UserResponseDto login() {
         System.out.println("enter username");
-        String username = scanner.nextLine();
+        String username = scanner.next();
         System.out.println("enter password");
-        String password = scanner.nextLine();
+        String password = scanner.next();
         try {
             return userService.login(username, password);
         }catch (ResourceNotFoundException | NotAllowedException | InvalidInputException e){
@@ -35,20 +35,20 @@ public class LoginAndRegistrationController {
 
     public void register() {
         try {
-            System.out.print("Enter username: ");
-            String username = scanner.nextLine();
-            System.out.print("Enter password (6 chars): ");
-            String password = scanner.nextLine();
+            System.out.print("Enter username (5 to 10 characters and number): ");
+            String username = scanner.next();
+            System.out.print("Enter password (5 to 10 characters and number): ");
+            String password = scanner.next();
             System.out.print("Enter first name: ");
-            String firstName = scanner.nextLine();
+            String firstName = scanner.next();
             System.out.print("Enter last name: ");
-            String lastName = scanner.nextLine();
+            String lastName = scanner.next();
             System.out.print("Enter email: ");
-            String email = scanner.nextLine();
+            String email = scanner.next();
             Role role = null;
             while (role == null){
                 System.out.print("Enter role (Student/Teacher): ");
-                String roleName = scanner.nextLine().toUpperCase();
+                String roleName = scanner.next().toUpperCase();
                 try {
                     role = Role.valueOf(roleName);
                     if (role == Role.ADMIN){
@@ -66,7 +66,7 @@ public class LoginAndRegistrationController {
                     .username(username)
                     .password(password)
                     .role(role).build();
-            UserResponseDto registerUser = userService.registerUser(userRegistrationDto);
+            userService.registerUser(userRegistrationDto);
             System.out.println("registration is successful");
         }catch (ResourceNotFoundException | NotAllowedException | InvalidInputException e){
             System.out.println("registration failed: " + e.getMessage());

@@ -140,6 +140,7 @@ public class ApplicationContext {
     public UserService getUserService() {
         if (userService == null) {
             userService = new UserServiceImpl(getUserRepository(), getStudentRepository(), getTeacherRepository());
+            userService.ensureDefaultAdminExist();
         }
         return userService;
     }

@@ -34,10 +34,11 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void ensureDefaultAdminExist() {
-        Optional<User> existingAdmin = userRepository.findById(1L);
-        if (existingAdmin.isEmpty()) {
-            User admin = new User() {
-            };
+        try {
+            userRepository.findById(1L).orElseThrow(() -> new ResourceNotFoundException("admin not found"));
+        } catch (Exception e1) {
+            userRepository.startTransaction();
+            User admin = new User();
             admin.setFirstName("Admin");
             admin.setLastName("Admin");
             admin.setEmail("admin@admin.com");
@@ -46,6 +47,7 @@ public class UserServiceImpl implements UserService {
             admin.setUsername("admin");
             admin.setPassword("admin");
             userRepository.save(admin);
+            userRepository.commitTransaction();
         }
     }
 
@@ -87,50 +89,51 @@ public class UserServiceImpl implements UserService {
             if (registrationDto.role() == Role.ADMIN) {
                 throw new NotAllowedException("can not register new admin");
             }
+            try {
+                userRepository.findByUsername(registrationDto.username());
+            } catch (Exception e) {
+                User user;
+                String code = null;
 
-            userRepository.findByUsername(registrationDto.username()).ifPresent(user -> {
-                throw new AlreadyExistException("User by this username: " + registrationDto.username() + " already exists");
-            });
-            User user;
-            String code = null;
+                if (registrationDto.role() == Role.STUDENT) {
+                    Student student = new Student();
+                    student.setFirstName(registrationDto.firstName());
+                    student.setLastName(registrationDto.lastName());
+                    student.setEmail(registrationDto.email());
+                    student.setRole(registrationDto.role());
+                    student.setUsername(registrationDto.username());
+                    student.setPassword(registrationDto.password());
+                    student.setStatus(UserStatus.PENDING_APPROVAL);
 
-            if (registrationDto.role() == Role.STUDENT) {
-                Student student = new Student();
-                student.setFirstName(registrationDto.firstName());
-                student.setLastName(registrationDto.lastName());
-                student.setEmail(registrationDto.email());
-                student.setRole(registrationDto.role());
-                student.setUsername(registrationDto.username());
-                student.setPassword(registrationDto.password());
-                student.setStatus(UserStatus.PENDING_APPROVAL);
+                    String studentCode = CodeGenerator.generateUniqueCodeWithPrefix("STU");
+                    student.setStudentCode(studentCode);
+                    code = studentCode;
+                    user = studentRepository.save(student);
+                } else if (registrationDto.role() == Role.TEACHER) {
+                    Teacher teacher = new Teacher();
+                    teacher.setFirstName(registrationDto.firstName());
+                    teacher.setLastName(registrationDto.lastName());
+                    teacher.setEmail(registrationDto.email());
+                    teacher.setRole(registrationDto.role());
+                    teacher.setUsername(registrationDto.username());
+                    teacher.setPassword(registrationDto.password());
+                    teacher.setStatus(UserStatus.PENDING_APPROVAL);
 
-                String studentCode = CodeGenerator.generateUniqueCodeWithPrefix("STU");
-                student.setStudentCode(studentCode);
-                code = studentCode;
-                user = studentRepository.save(student);
-            } else if (registrationDto.role() == Role.TEACHER) {
-                Teacher teacher = new Teacher();
-                teacher.setFirstName(registrationDto.firstName());
-                teacher.setLastName(registrationDto.lastName());
-                teacher.setEmail(registrationDto.email());
-                teacher.setRole(registrationDto.role());
-                teacher.setUsername(registrationDto.username());
-                teacher.setPassword(registrationDto.password());
-                teacher.setStatus(UserStatus.PENDING_APPROVAL);
-
-                String teacherCode = CodeGenerator.generateUniqueCodeWithPrefix("TEA");
-                teacher.setTeacherCode(teacherCode);
-                code = teacherCode;
-                user = teacherRepository.save(teacher);
-            } else {
-                throw new InvalidInputException("roll is wrong");
+                    String teacherCode = CodeGenerator.generateUniqueCodeWithPrefix("TEA");
+                    teacher.setTeacherCode(teacherCode);
+                    code = teacherCode;
+                    user = teacherRepository.save(teacher);
+                } else {
+                    throw new InvalidInputException("roll is wrong");
+                }
+                userRepository.commitTransaction();
+                return mapToUserResponseDto(user, code);
             }
-            userRepository.commitTransaction();
-            return mapToUserResponseDto(user, code);
         } catch (Exception e) {
             userRepository.rollbackTransaction();
             throw new RuntimeException(e.getMessage());
         }
+        throw new InvalidInputException("try with different username");
     }
 
     @Override
@@ -227,7 +230,7 @@ public class UserServiceImpl implements UserService {
             }
             userRepository.commitTransaction();
             return mapToUserResponseDto(userRepository.update(user), getCodeForUser(user));
-        }catch (Exception e) {
+        } catch (Exception e) {
             userRepository.rollbackTransaction();
             throw new RuntimeException(e.getMessage());
         }
